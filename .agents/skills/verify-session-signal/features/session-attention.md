@@ -1,6 +1,6 @@
 # Session working state
 
-Open Hermes's Sessions sidebar with Session Signal enabled. Run `node scripts/verify.mjs` for the installed-app journey.
+Open Hermes's Sessions sidebar with Session Signal enabled. Run `npm run test:app` for the installed-app journey and `npm test` for the portable unit tests.
 
 The helper checks Working from SDK atoms, retained runtime/durable binding while focus moves away, navigation through `host.openSession`, completion clearing, native menus, absence of old core-row attributes/global stylesheet, and disable/re-enable cleanup.
 
