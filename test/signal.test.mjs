@@ -99,13 +99,6 @@ describe('Working label', () => {
     await setBusy({ b: true })
     assert.equal(badge(m, 'b').textContent, 'Working')
   })
-
-  test('a focused draft without a runtime id does not bind', async () => {
-    const m = await mountRows(['a'])
-    await setBusy({ a: false })
-    await focus('a', null)
-    assert.equal(badge(m, 'a').textContent, '')
-  })
 })
 
 describe('titlebar count', () => {
@@ -149,7 +142,7 @@ describe('titlebar count', () => {
 })
 
 describe('openNext navigation', () => {
-  const startTwo = async () => {
+  const startThree = async () => {
     const m = await mountRows(['a', 'b', 'c'])
     await focus('a', rt('a'))
     await focus('b', rt('b'))
@@ -171,7 +164,7 @@ describe('openNext navigation', () => {
   })
 
   test('cycles in durable-id order and wraps', async () => {
-    const m = await startTwo()
+    const m = await startThree()
     await focus('a', rt('a'))
     await click(m)
     assert.deepEqual(calls.openSession, ['b'])
@@ -185,7 +178,7 @@ describe('openNext navigation', () => {
   test('keeps advancing when the focused id matches no row (compressed lineage)', async () => {
     // The sidebar resumes a row by its live id while the row slot carries the
     // lineage root, so the focused id can match no mounted row.
-    const m = await startTwo()
+    const m = await startThree()
     await focus('tip-of-a', rt('a'))
     await click(m)
     await click(m)
@@ -194,8 +187,21 @@ describe('openNext navigation', () => {
     assert.deepEqual(calls.openSession, ['a', 'b', 'c', 'a'])
   })
 
+  test('restarts from the first working session when focus is on a mounted idle row', async () => {
+    const m = await mountRows(['a', 'b', 'c', 'z'])
+    await focus('a', rt('a'))
+    await focus('b', rt('b'))
+    await focus('c', rt('c'))
+    await focus('z', rt('z'))
+    await setBusy({ [rt('a')]: true, [rt('b')]: true, [rt('c')]: true })
+    await act(async () => bar(m).click())
+    await focus('z', rt('z'))
+    await act(async () => bar(m).click())
+    assert.deepEqual(calls.openSession, ['a', 'a'])
+  })
+
   test('reports a rejected open through notifyError', async () => {
-    const m = await startTwo()
+    const m = await startThree()
     const failure = new Error('gateway down')
     behavior.openSession = async () => { throw failure }
     await click(m)

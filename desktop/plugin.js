@@ -32,7 +32,8 @@ export function createSignalModel() {
       const ids = working.get()
       if (!ids.length) return
       const focused = host.state.focusedStoredSessionId.get()
-      const index = ids.indexOf(ids.includes(focused) ? focused : cursor)
+      const focusedRowMounted = [...rows.values()].some(row => row.sessionId === focused)
+      const index = ids.indexOf(focusedRowMounted ? focused : cursor)
       const next = ids[(index + 1) % ids.length]
       cursor = next
       void host.openSession(next).catch(error => host.notifyError(error, 'Could not open session'))

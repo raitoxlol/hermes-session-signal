@@ -1,6 +1,6 @@
 // Minimal stand-in for `@hermes/plugin-sdk`, limited to what Session Signal
 // reads. Shapes follow apps/desktop/src/sdk/index.ts and
-// lib/session-row-slots.ts in Hermes Agent v0.23.x:
+// lib/session-row-slots.ts in Hermes Agent v0.23.3:
 //   - host.state.* are read-only nanostores atoms; `useValue` is `useStore`.
 //   - busyBySession is keyed by RUNTIME session id.
 //   - focusedStoredSessionId is the DURABLE id; focusedSessionId the runtime id.

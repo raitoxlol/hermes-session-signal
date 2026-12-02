@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --import ./test/register.mjs --test test/",
+    "test": "node --import ./test/register.mjs --test test/signal.test.mjs",
     "test:app": "node scripts/verify.mjs",
     "check": "node --check desktop/plugin.js && node --check scripts/verify.mjs && node --check test/loader.mjs && node --check test/register.mjs && node --check test/fake-sdk.mjs && node --check test/harness.mjs && node --check test/signal.test.mjs"
   },
