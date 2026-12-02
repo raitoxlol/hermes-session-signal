@@ -7,7 +7,7 @@ description: Verify the Session Signal Hermes desktop plugin in the installed ma
 
 ## Launch
 
-Run `node scripts/verify.mjs` with the project root as the working directory. `SIGNAL_HERMES_ROOT` selects the Hermes source checkout; the default is `~/.hermes/hermes-agent`. The installed app at `/Applications/Hermes.app` supplies the renderer. The script creates its own home, user data, and mock server. See the README for source checkout prerequisites.
+Run `npm run test:app` (`node scripts/verify.mjs`) with the project root as the working directory. Run `npm ci && npm test` first for the portable unit tests. `SIGNAL_HERMES_ROOT` selects the Hermes source checkout; the default is `~/.hermes/hermes-agent`. The installed app at `/Applications/Hermes.app` supplies the renderer. The script creates its own home, user data, and mock server. See the README for source checkout prerequisites.
 
 ## Doctor
 
@@ -29,4 +29,4 @@ The helper closes the Electron instance it launched, releases the held stream, c
 
 ## Helpers
 
-`node scripts/verify.mjs` is the single verification helper. `npm test` calls it. `npm run check` performs syntax validation only.
+`node scripts/verify.mjs` is the installed-app helper (`npm run test:app`). `npm test` runs the portable unit tests in `test/`. `npm run check` performs syntax validation only.
